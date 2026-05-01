@@ -1,137 +1,213 @@
-/* Minimal, clean styles for the Task Manager */
-
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  margin: 30px;
-  padding: 30px;
-  font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  background: #f7f7f8;
-  color: #111111;
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 20px;
+  
 }
 
-.App {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
+/* header */
 header {
-  margin-bottom: 16px;
+  margin-bottom: 25px;
 }
 
 header h1 {
-  margin: 0 0 4px 0;
+  text-align: center;
   font-size: 28px;
+  margin-bottom: 4px;
 }
 
 header p {
-  margin: 0;
-  color: #555;
+  text-align: center;
+  font-size: 13px;
+  color: #9ca3af;
 }
 
+/* form */
 .task-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0;
+  margin-bottom: 20px;
 }
 
 #inp {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  padding: 8px 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: #ffffff;
+  gap: 10px;
 }
 
 #inp input {
   flex: 1;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font-size: 14px;
+  padding: 10px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #fff;
+}
+
+#inp input::placeholder {
+  color: #94a3b8;
 }
 
 #inp button {
-  border: 0;
-  background: #111111;
-  color: #ffffff;
-  padding: 8px 12px;
+  padding: 10px 14px;
+  border: none;
+  background: #22c55e;
+  color: #000;
   border-radius: 6px;
   cursor: pointer;
+  font-weight: 600;
 }
 
+#inp button:hover {
+  opacity: 0.9;
+}
+
+/* dropdowns */
 #btns {
+  margin-top: 10px;
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 #btns select {
-  padding: 8px 10px;
-  border: 1px solid #e5e7eb;
+  flex: 1;
+  padding: 8px;
   border-radius: 6px;
-  background: #ffffff;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #fff;
 }
 
+/* section label */
+.section-label {
+  font-size: 12px;
+  margin-bottom: 10px;
+  color: #9ca3af;
+}
+
+/* task list */
 .task-list {
   list-style: none;
-  padding: 0;
-  margin: 16px 0;
+  margin-bottom: 20px;
 }
 
 .task-list li {
+  background: #1e293b;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 6px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
-  background: #ffffff;
+}
+
+.task-list li:hover {
+  background: #273449;
 }
 
 .task-list li.completed {
   text-decoration: line-through;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
-.task-list button {
-  background: none;
-  border: 0;
-  color: #047857;
+/* task text */
+.task-info {
+  flex: 1;
+}
+
+.task-info small {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* buttons */
+button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
   cursor: pointer;
-  padding: 6px 8px;
+}
+
+/* done button */
+button:first-child {
+  background: #3b82f6;
+  color: white;
+}
+
+/* delete button */
+button:last-child {
+  background: #ef4444;
+  color: white;
+  margin-left: 6px;
+}
+
+/* clear button */
+.clear-btn {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: #ef4444;
+  color: white;
   border-radius: 6px;
+  font-weight: 600;
 }
 
+.clear-btn:hover {
+  opacity: 0.9;
+}
+
+/* progress tracker box */
 .progress-tracker {
-  margin-top: 16px;
+  background: #1e293b;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #334155;
 }
 
+/* top section */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.progress-count {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* bar background */
 .progress-bar {
   height: 8px;
-  background: #eeeeee;
-  border-radius: 999px;
+  background: #334155;
+  border-radius: 10px;
   overflow: hidden;
 }
 
+/* actual progress */
 .progress {
   height: 100%;
-  background: #16a34a;
+  background: #22c55e;
+  border-radius: 10px;
+  transition: width 0.4s ease;
 }
 
-.clear-btn {
-  margin-top: 16px;
-  background: #dc2626;
-  color: #ffffff;
-  border: 0;
-  padding: 10px 14px;
-  border-radius: 6px;
-  cursor: pointer;
+/* percentage text */
+.progress-pct {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: right;
 }
